@@ -4,10 +4,11 @@
  * @brief CSV管理 RTC：シーケンス CSV を読み、ステップを 1 つずつ送る
  *
  * ポート（すべて RTC::TimedLongSeq）
- *   InPort  seq_cmd   ：GUI → CSV管理（シーケンス指令、CMD_PACKET 形式）
- *   InPort  sys_state ：GUI → CSV管理（システム状態、SYS_STATE_PACKET 形式）
- *   OutPort cmd       ：CSV管理 → GUI（コマンド、CMD_PACKET 形式）
- *   OutPort seq_state ：CSV管理 → GUI（シーケンス状態、SEQ_STATE_PACKET 形式）
+ *   GUI（bot_command_input）の同じ名前のポートとつなぐ
+ *   InPort  seq_cmd       ：GUI → CSV管理（シーケンス指令、CMD_PACKET 形式）
+ *   InPort  seq_sys_state ：GUI → CSV管理（システム状態、SYS_STATE_PACKET 形式）
+ *   OutPort seq_step      ：CSV管理 → GUI（ステップのコマンド、CMD_PACKET 形式）
+ *   OutPort seq_state     ：CSV管理 → GUI（シーケンス状態、SEQ_STATE_PACKET 形式）
  */
 #ifndef BOT_SEQUENCE_MANAGER_H
 #define BOT_SEQUENCE_MANAGER_H

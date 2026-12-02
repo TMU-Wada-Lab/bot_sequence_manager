@@ -8,21 +8,20 @@
 ## 構成
 
 ```text
-             seq_cmd（シーケンス指令）
- コマンド入力 ─────────────────▶ ┌──────────────────────┐
-   （GUI）   ─────────────────▶ │ bot_sequence_manager │ ◀── bot_sequence.csv（起動時に読み込み）
-             sys_state（システム状態）│     （CSV管理）      │
-             ◀───────────────── │                      │
-             cmd（コマンド）      │                      │
-             ◀───────────────── └──────────────────────┘
-             seq_state（シーケンス状態）
+ コマンド入力（GUI）                       CSV管理（bot_sequence_manager）
+   seq_cmd ───────────────────────────▶ seq_cmd        ◀── bot_sequence.csv（起動時に読み込み）
+   seq_sys_state ─────────────────────▶ seq_sys_state
+   seq_step ◀───────────────────────── seq_step
+   seq_state ◀──────────────────────── seq_state
 ```
+
+**GUI の同じ名前のポートとつなぎます。**
 
 | ポート | 向き | 型 | 中身（bot_command_def.h） |
 |---|---|---|---|
 | `seq_cmd` | In | TimedLongSeq | シーケンス指令（`CMD_PACKET`）。START_SEQUENCE・PAUSE・RESUME・CANCEL・ESTOP_ENABLE |
-| `sys_state` | In | TimedLongSeq | Task_provider のシステム状態（`SYS_STATE_PACKET`）。GUI が転送する |
-| `cmd` | Out | TimedLongSeq | ステップのコマンド（`CMD_PACKET`）。GUI が Task_provider へ転送する |
+| `seq_sys_state` | In | TimedLongSeq | Task_provider のシステム状態（`SYS_STATE_PACKET`）。GUI が転送する |
+| `seq_step` | Out | TimedLongSeq | ステップのコマンド（`CMD_PACKET`）。GUI が Task_provider へ転送する |
 | `seq_state` | Out | TimedLongSeq | シーケンス状態（`SEQ_STATE_PACKET`）。Bot ごとに 1 配列 |
 
 ## 動作
@@ -107,8 +106,9 @@ OpenRTM のない PC では `-DBUILD_RTC=OFF` を付けるとテストだけビ�
 .\build\Release\fake_task_providerComp.exe -f rtc.conf
 # 3. つないでアクティブにする（rtshell）
 $H = "/localhost:2809/$(hostname).host_cxt"
-rtcon $H/bot_sequence_manager0.rtc:cmd $H/fake_task_provider0.rtc:cmd
-rtcon $H/fake_task_provider0.rtc:sys_state $H/bot_sequence_manager0.rtc:sys_state
+# （GUI の中継を省いて、CSV管理と偽の Task_provider を直接つなぐ）
+rtcon -p dataport.subscription_type=flush $H/bot_sequence_manager0.rtc:seq_step $H/fake_task_provider0.rtc:cmd
+rtcon -p dataport.subscription_type=flush $H/fake_task_provider0.rtc:sys_state $H/bot_sequence_manager0.rtc:seq_sys_state
 rtact $H/bot_sequence_manager0.rtc $H/fake_task_provider0.rtc
 # 4. GUI の代わりを動かす（ポートの接続は自動）
 python tools\gui_stub.py

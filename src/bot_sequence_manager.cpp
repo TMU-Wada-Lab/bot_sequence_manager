@@ -39,16 +39,16 @@ bot_sequence_manager::bot_sequence_manager(RTC::Manager* manager)
     : RTC::DataFlowComponentBase(manager),
       m_state_period_ms(500),
       m_seq_cmdIn("seq_cmd", m_seq_cmd),
-      m_sys_stateIn("sys_state", m_sys_state),
-      m_cmdOut("cmd", m_cmd),
+      m_sys_stateIn("seq_sys_state", m_sys_state),
+      m_cmdOut("seq_step", m_cmd),
       m_seq_stateOut("seq_state", m_seq_state) {}
 
 bot_sequence_manager::~bot_sequence_manager() {}
 
 RTC::ReturnCode_t bot_sequence_manager::onInitialize() {
     addInPort("seq_cmd", m_seq_cmdIn);
-    addInPort("sys_state", m_sys_stateIn);
-    addOutPort("cmd", m_cmdOut);
+    addInPort("seq_sys_state", m_sys_stateIn);
+    addOutPort("seq_step", m_cmdOut);
     addOutPort("seq_state", m_seq_stateOut);
 
     bindParameter("csv_file", m_csv_file, "../bot_system_def/bot_sequence.csv");

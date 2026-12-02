@@ -25,13 +25,13 @@ class GuiStub(OpenRTM_aist.DataFlowComponentBase):
         self.seq_cmd = RTC.TimedLongSeq(RTC.Time(0, 0), [])
         self.seq_cmd_out = OpenRTM_aist.OutPort("seq_cmd", self.seq_cmd)
         self.tp_cmd = RTC.TimedLongSeq(RTC.Time(0, 0), [])
-        self.tp_cmd_out = OpenRTM_aist.OutPort("tp_cmd", self.tp_cmd)
+        self.tp_cmd_out = OpenRTM_aist.OutPort("cmd", self.tp_cmd)
         self.state = RTC.TimedLongSeq(RTC.Time(0, 0), [])
         self.state_in = OpenRTM_aist.InPort("seq_state", self.state)
 
     def onInitialize(self):
         self.addOutPort("seq_cmd", self.seq_cmd_out)
-        self.addOutPort("tp_cmd", self.tp_cmd_out)
+        self.addOutPort("cmd", self.tp_cmd_out)
         self.addInPort("seq_state", self.state_in)
         return RTC.RTC_OK
 
@@ -54,7 +54,7 @@ def main():
     F = H + "/fake_task_provider0.rtc"
     G = H + "/gui_stub0.rtc"
     for a, b in [(G + ":seq_cmd", M + ":seq_cmd"), (M + ":seq_state", G + ":seq_state"),
-                 (G + ":tp_cmd", F + ":cmd")]:
+                 (G + ":cmd", F + ":cmd")]:
         subprocess.run(["rtcon", a, b], check=True, shell=True)
 
     t0 = time.time()
