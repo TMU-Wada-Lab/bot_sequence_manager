@@ -2,7 +2,7 @@
 
 2台目 MiLo Bot システムの **CSV管理** コンポーネントです。シーケンス CSV（`bot_sequence.csv`）を起動時に読み込みます。GUI から START_SEQUENCE を受けると、その Bot へ手順を 1 ステップずつ送り、完了を確かめてから次のステップを送ります。
 
-- OpenRTM-aist 2.0.1（C++）/ Visual Studio 2022 x64 / CMake 3.16 以上
+- OpenRTM-aist 2.0.2（C++）/ Visual Studio 2022 x64 / CMake 3.16 以上
 - 番号の定義は [bot_system_def](https://github.com/TMU-Wada-Lab/bot_system_def) の `bot_command_def.h`・`bot_sequence_csv.h` を使います
 
 ## 構成
@@ -62,7 +62,7 @@
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
-      -DOpenRTM_DIR="C:/Program Files/OpenRTM-aist/2.0.1/cmake"
+      -DOpenRTM_DIR="C:/Program Files/OpenRTM-aist/2.0.2/cmake"
 cmake --build build --config Release
 ```
 
