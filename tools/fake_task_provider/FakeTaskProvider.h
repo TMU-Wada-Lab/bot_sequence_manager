@@ -4,7 +4,7 @@
  * @brief テスト用の偽 Task_provider の中身（OpenRTM に依存しない）
  *
  * 受けたコマンドを「実行中 → 一定時間後に完了」として、Bot ごとのシステム状態を返すだけ。
- * 実機・Bot_controller なしで CSV管理や GUI の動作を確かめるために使う。
+ * 実機・Task_receiver なしで CSV管理や GUI の動作を確かめるために使う。
  *
  *  ・PAUSE           ：実行中のコマンドを中断（結果＝中断）して待機へ
  *  ・ESTOP_ENABLE    ：非常停止へ（実行中のコマンドは中断）
